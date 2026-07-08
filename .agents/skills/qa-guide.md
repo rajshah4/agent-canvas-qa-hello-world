@@ -39,20 +39,20 @@ evidence, not by only reading code.
 <!--
 ADAPTATION NOTE:
 Put the cheapest reliable commands here. These should work on a clean checkout
-with documented dependencies only. Prefer one focused test command plus one
-behavioral smoke command that writes an artifact. If setup needs a service,
-provide the exact start command or point to a checked-in wrapper script.
+with documented dependencies only. Prefer one behavioral smoke command that
+starts the software, exercises changed behavior, and writes an artifact. If
+setup needs a service, provide the exact start command or point to a checked-in
+wrapper script.
 -->
 
 Always run the deterministic checks first:
 
 ```bash
-python3 -m unittest discover -s tests
 python3 scripts/qa_deterministic.py --run-id qa-001
 ```
 
-If either command fails, stop and report `status: fail` or `status:
-needs-human` with the failing command and the smallest useful next action.
+If the command fails, stop and report `status: fail` or `status: needs-human`
+with the failing command and the smallest useful next action.
 
 ## Behavior To Verify
 

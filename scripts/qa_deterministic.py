@@ -57,7 +57,6 @@ def write_report(
                 "",
                 "## Commands",
                 "",
-                "- `python3 -m unittest discover -s tests`",
                 "- `python3 scripts/qa_deterministic.py --run-id <run-id>`",
                 "",
                 "## Service Under Test",
@@ -170,4 +169,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

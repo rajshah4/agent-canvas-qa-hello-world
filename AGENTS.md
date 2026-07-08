@@ -6,12 +6,6 @@ This repository is a minimal Agent Canvas QA proof.
 
 No dependency installation is needed. Use Python 3.11 or newer.
 
-Run tests:
-
-```bash
-python3 -m unittest discover -s tests
-```
-
 Run deterministic behavioral QA:
 
 ```bash

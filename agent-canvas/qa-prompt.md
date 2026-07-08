@@ -11,13 +11,12 @@ Repository:
 
 Objective:
 Validate the changed behavior by actually running the local service and
-collecting evidence. CI owns ordinary tests. Your job is behavioral QA.
+collecting evidence. Your job is behavioral QA.
 
 Instructions:
 1. Read AGENTS.md.
 2. Read .agents/skills/qa-guide.md and follow it as the repo-specific QA skill.
-3. Run:
-   python3 -m unittest discover -s tests
+3. Read agent-canvas/examples.md and use Example 1 as the baseline walkthrough.
 4. Run:
    python3 scripts/qa_deterministic.py --run-id qa-001
 5. Inspect qa-runs/qa-001/qa-report.md and
