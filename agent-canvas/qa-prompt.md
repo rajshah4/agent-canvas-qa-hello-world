@@ -14,6 +14,15 @@ Objective:
 Validate the changed behavior by actually running the local service and
 collecting evidence. Your job is behavioral QA.
 
+# Strategy comments:
+# - This prompt uses the deterministic API workflow because this sample repo is
+#   intentionally tiny and exposes a small HTTP service.
+# - In another repo, the QA playbook may lead you to a different strategy:
+#   API/backend checks, CLI commands, browser/UI checks, bug reproduction, SDK
+#   import checks, or a focused custom script.
+# - If the baseline script does not cover the behavior under review, explain the
+#   gap and run the smallest additional check that produces useful evidence.
+
 Instructions:
 1. Read AGENTS.md.
 2. Read .agents/skills/qa-guide.md and use it as the repo-specific QA playbook.

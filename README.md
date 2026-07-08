@@ -40,6 +40,9 @@ agent-canvas/
   ci.yml              # optional smoke check for the QA runner
 ```
 
+For guided scenarios beyond the first run, use
+[agent-canvas/examples.md](agent-canvas/examples.md).
+
 ## Let's Get Started
 
 1. Clone this repo and enter it:
@@ -159,22 +162,20 @@ command, browser workflow, reproduction script, or SDK import check.
 
 ## Walk Through More Examples
 
-```text
-agent-canvas/examples.md
-```
+Open [agent-canvas/examples.md](agent-canvas/examples.md) after the first
+deterministic run.
 
-The examples show a baseline pass, an open-ended API QA choice, an intentional
-failure case, and how to adapt the QA playbook for another repository.
+The examples show a baseline pass, an open-ended API QA choice, a safe product
+change, an intentional failure case, and how to adapt the QA playbook for
+another repository.
 
 ## Optional Scripted Prompt
 
-```text
-agent-canvas/qa-prompt.md
-```
+Open [agent-canvas/qa-prompt.md](agent-canvas/qa-prompt.md) only when you want
+to launch the same run through an API or scripted Agent Canvas setup.
 
-Use this only when you want to launch the same run through an API or scripted
-Agent Canvas setup. The recommended learning path is the conversational
-walkthrough above.
+The recommended learning path is the conversational walkthrough above, then the
+examples document.
 
 ## Suggested PR Exercise
 
