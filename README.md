@@ -41,44 +41,117 @@ agent-canvas/
   ci.yml              # optional smoke check for the QA runner
 ```
 
-## Quick Start
+## Let's Get Started
 
-Run deterministic behavioral QA:
+1. Clone this repo and enter it:
 
 ```bash
-python3 scripts/qa_deterministic.py --run-id local-001
+git clone <repo-url>
+cd agent-canvas-qa-hello-world
+ls
 ```
 
 Expected output:
 
 ```text
-status: pass
-artifact: qa-runs/local-001/qa-report.md
-evidence: qa-runs/local-001/evidence/responses.json
-next_gate: human-review
+README.md
+AGENTS.md
+agent-canvas/
+.agents/
+app/
+scripts/
 ```
 
-## What Agent Canvas Should Do
+2. Open local Agent Canvas.
 
-Open local Agent Canvas and attach this repo as the workspace. Use the prompt in:
+Use your normal local Agent Canvas entrypoint. If it is running on the default
+local port, this health check should return server information:
+
+```bash
+curl -sS http://localhost:8000/server_info
+```
+
+Expected result:
+
+```text
+The server responds with JSON that includes "OpenHands Agent Server".
+```
+
+3. Start a new Agent Canvas conversation and attach this repo as the workspace.
+
+Use the absolute path to the checkout. For example:
+
+```text
+/path/to/agent-canvas-qa-hello-world
+```
+
+Expected result:
+
+```text
+The conversation can read files such as README.md, AGENTS.md, and
+.agents/skills/qa-guide.md.
+```
+
+4. Paste the prompt from:
 
 ```text
 agent-canvas/qa-prompt.md
 ```
 
-Then walk through the examples in:
+Expected result:
+
+```text
+The agent reads the repo instructions, follows the QA skill, and uses
+agent-canvas/examples.md as the walkthrough.
+```
+
+5. Let the agent run the baseline QA walkthrough.
+
+The agent should run this command, start the local API, call real HTTP
+endpoints, and write evidence:
+
+```bash
+python3 scripts/qa_deterministic.py --run-id qa-001
+```
+
+Expected result:
+
+```text
+status: pass
+artifact: qa-runs/qa-001/qa-report.md
+evidence: qa-runs/qa-001/evidence/responses.json
+summary: deterministic API behavior verified
+next_gate: human-review
+```
+
+6. Review the evidence the agent produced.
+
+Open:
+
+```text
+qa-runs/qa-001/qa-report.md
+qa-runs/qa-001/evidence/responses.json
+```
+
+Expected result:
+
+```text
+The report lists the endpoints exercised, the behavioral checks performed, the
+evidence file, residual risk, and a human-review recommendation.
+```
+
+7. Walk through the next examples:
 
 ```text
 agent-canvas/examples.md
 ```
 
-The expected behavior is intentionally constrained:
+Expected result:
 
-- read `AGENTS.md`
-- read `.agents/skills/qa-guide.md`
-- run `python3 scripts/qa_deterministic.py --run-id qa-001`
-- inspect the generated report and evidence
-- return a final status contract
+```text
+The same repo can show a baseline pass, a safe branch change, an intentional
+failure case, and how to adapt the QA skill for another repository.
+```
 
 ## Suggested PR Exercise
 
