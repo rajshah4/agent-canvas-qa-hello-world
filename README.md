@@ -1,8 +1,6 @@
 # Agent Canvas QA Hello World
 
-A tiny deterministic repository for proving an Agent Canvas QA loop before
-connecting a larger repo, CI/CD system, ticketing system, chat system, cloud
-runtime, or deployment path.
+A tiny deterministic repository for showing a simple Agent Canvas QA loop.
 
 The app is an identity catalog with a small HTTP API. The QA story is simple:
 verify that the service can filter active agent identities by risk score and
@@ -35,7 +33,7 @@ scripts/
 .agents/skills/
   qa-guide.md         # repo-local skill for Agent Canvas QA
 agent-canvas/
-  qa-prompt.md        # copy/paste prompt for local Agent Canvas
+  qa-prompt.md        # optional reference prompt for scripted/API runs
   examples.md         # walkthrough examples for Agent Canvas
 .github/workflows/
   ci.yml              # optional smoke check for the QA runner
@@ -48,73 +46,59 @@ agent-canvas/
 ```bash
 git clone <repo-url>
 cd agent-canvas-qa-hello-world
-ls
 ```
 
-Expected output:
+The important files are:
 
 ```text
 README.md
 AGENTS.md
-agent-canvas/
-.agents/
 app/
 scripts/
+.agents/
+agent-canvas/
 ```
 
 2. Open local Agent Canvas.
 
-Use your normal local Agent Canvas entrypoint. If it is running on the default
-local port, this health check should return server information:
+Start a new conversation and attach this repo as the workspace. Use the absolute
+path to your checkout.
 
-```bash
-curl -sS http://localhost:8000/server_info
+If the agent says the workspace is empty, move the checkout to a normal
+developer directory outside protected folders such as `Documents`, `Desktop`, or
+cloud-synced folders, then attach that path instead.
+
+You should be able to ask the agent:
+
+```text
+Read README.md and AGENTS.md. Tell me what this repository is for and what you
+would run for a baseline QA check. Do not run commands yet.
 ```
 
 Expected result:
 
 ```text
-The server responds with JSON that includes "OpenHands Agent Server".
+The agent explains that this is a small HTTP API and identifies
+scripts/qa_deterministic.py as the baseline behavioral QA command.
 ```
 
-3. Start a new Agent Canvas conversation and attach this repo as the workspace.
+3. Use the agent to run the deterministic QA script.
 
-Use the absolute path to the checkout. For example:
+Ask Agent Canvas:
 
 ```text
-/path/to/agent-canvas-qa-hello-world
+Run the baseline behavioral QA for this repository. Use the checked-in
+deterministic QA script, then inspect the report and evidence it creates.
 ```
 
 Expected result:
 
 ```text
-The conversation can read files such as README.md, AGENTS.md, and
-.agents/skills/qa-guide.md.
-```
-
-4. Paste the prompt from:
-
-```text
-agent-canvas/qa-prompt.md
-```
-
-Expected result:
-
-```text
-The agent reads the repo instructions, follows the QA skill, and uses
-agent-canvas/examples.md as the walkthrough.
-```
-
-5. Let the agent run the baseline QA walkthrough.
-
-The agent should run this command, start the local API, call real HTTP
-endpoints, and write evidence:
-
-```bash
+The agent runs:
 python3 scripts/qa_deterministic.py --run-id qa-001
 ```
 
-Expected result:
+The command should return:
 
 ```text
 status: pass
@@ -124,7 +108,7 @@ summary: deterministic API behavior verified
 next_gate: human-review
 ```
 
-6. Review the evidence the agent produced.
+4. Review the evidence the agent produced.
 
 Open:
 
@@ -140,7 +124,28 @@ The report lists the endpoints exercised, the behavioral checks performed, the
 evidence file, residual risk, and a human-review recommendation.
 ```
 
-7. Walk through the next examples:
+5. Now show the skill-based approach.
+
+The deterministic script proves the agent can run a known workflow. The skill
+shows how a repository can teach the agent what QA means without hard-coding
+every instruction into the chat.
+
+Ask Agent Canvas:
+
+```text
+Read .agents/skills/qa-guide.md and use it as your QA guide for this repository.
+Then read agent-canvas/examples.md and explain how you would adapt this pattern
+for a different API, CLI, or UI project.
+```
+
+Expected result:
+
+```text
+The agent summarizes the repo-specific QA rules, the expected evidence contract,
+the stop conditions, and which parts a team would replace in another repo.
+```
+
+6. Walk through the examples:
 
 ```text
 agent-canvas/examples.md
