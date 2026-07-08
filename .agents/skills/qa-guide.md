@@ -7,17 +7,19 @@ triggers:
   - behavioral qa
 ---
 
-# QA Guide
+# QA Playbook
 
-Use this skill when validating a branch or PR in this repository.
+Use this playbook when validating a branch, PR, or local change in this
+repository. It tells the QA agent what matters and how to choose a testing
+approach.
 
 <!--
 ADAPTATION NOTE:
 Copy this file into another repository as `.agents/skills/qa-guide.md`, then
-replace the app-specific details below. Keep the structure: intent, deterministic
-first step, behavior to verify, evidence standard, and stop conditions. That
-gives the QA agent a repeatable contract while still letting each repo describe
-its own setup, risks, and critical user flows.
+replace the app-specific details below. Keep the structure: intent, how to
+choose QA, behavior to verify, evidence standard, and stop conditions. That
+gives the QA agent a repeatable decision guide while still letting each repo
+describe its own setup, risks, and critical user flows.
 -->
 
 ## Intent
@@ -34,25 +36,43 @@ This repo demonstrates a safe Agent Canvas QA loop. The agent should prove that
 changed identity-catalog behavior works by running the service and collecting
 evidence, not by only reading code.
 
-## Deterministic First Step
+## How The Agent Should Choose QA
 
 <!--
 ADAPTATION NOTE:
-Put the cheapest reliable commands here. These should work on a clean checkout
-with documented dependencies only. Prefer one behavioral smoke command that
-starts the software, exercises changed behavior, and writes an artifact. If
-setup needs a service, provide the exact start command or point to a checked-in
-wrapper script.
+Replace this section with the testing choices that make sense for your repo.
+Name the available execution paths and tell the agent when to choose each one.
+The goal is not to force one script every time; the goal is to help the agent
+choose the smallest real workflow that proves the changed behavior.
 -->
 
-Always run the deterministic checks first:
+Start by understanding the change. Choose the smallest real execution path that
+proves or disproves the behavior:
+
+- API/backend change: start the service and make HTTP requests.
+- CLI change: run the command with realistic arguments and inspect output.
+- UI change: open the page, interact with the changed control, and capture
+  browser evidence.
+- Bug fix: reproduce the bug first when practical, then verify the fixed
+  behavior.
+- Library or SDK change: write or run a small script that imports and calls the
+  changed code.
+
+For this repo, the baseline deterministic workflow is:
 
 ```bash
 python3 scripts/qa_deterministic.py --run-id qa-001
 ```
 
-If the command fails, stop and report `status: fail` or `status: needs-human`
-with the failing command and the smallest useful next action.
+Use that script when you need a repeatable baseline or when the current change
+touches the identity-catalog API behavior it covers. Do not treat it as the only
+valid QA path. If a change adds new behavior, add a focused request, script, or
+manual browser/CLI step that exercises that behavior and include it in the
+evidence.
+
+If the selected QA path fails, stop and report `status: fail` or
+`status: needs-human` with the failing command, observed behavior, and smallest
+useful next action.
 
 ## Behavior To Verify
 
@@ -60,7 +80,7 @@ with the failing command and the smallest useful next action.
 ADAPTATION NOTE:
 Replace these bullets with repo-specific QA scenarios. Write them as observable
 outcomes, not implementation details. Include boundary cases, default states,
-permissions, empty/error states, and any behavior CI tests often miss.
+permissions, empty/error states, and any behavior ordinary tests often miss.
 -->
 
 - Default catalog results include active identities only.
@@ -90,6 +110,7 @@ qa-runs/<run-id>/evidence/responses.json
 The report must include:
 
 - commands run
+- why that QA approach was chosen
 - endpoints exercised
 - pass/fail result
 - evidence path

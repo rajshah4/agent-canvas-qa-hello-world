@@ -11,16 +11,17 @@ produce evidence that a human reviewer can inspect.
 Use this when a team wants to understand the workflow before they trust it on a
 real repository.
 
-The first proof has two layers:
+The first proof has two modes:
 
-1. **Agent-Run Behavioral QA**: an agent starts the service, calls real HTTP
-   endpoints, validates responses, and writes a report.
-2. **Skills-Based QA**: let Agent Canvas use repo-local QA guidance from
-   `.agents/skills/qa-guide.md` so the behavior is encoded as reusable project
-   knowledge.
+1. **Deterministic QA Workflow**: the agent runs a checked-in workflow so the
+   mechanics are repeatable: start the service, call real HTTP endpoints, and
+   write evidence.
+2. **Skill-Guided Open-Ended QA**: the agent reads repo-local QA guidance and
+   decides the best testing approach for the change: API requests, CLI commands,
+   UI checks, bug reproduction, or a focused script.
 
 The point is to show an agent running software and producing evidence a human
-can inspect.
+can inspect, while the repo teaches the agent what "good QA" means.
 
 ## Repository Shape
 
@@ -82,7 +83,10 @@ The agent explains that this is a small HTTP API and identifies
 scripts/qa_deterministic.py as the baseline behavioral QA command.
 ```
 
-3. Use the agent to run the deterministic QA script.
+## Run A Deterministic QA Workflow
+
+Use this first to prove the mechanics. The agent should run one known workflow
+and show you the exact evidence it produced.
 
 Ask Agent Canvas:
 
@@ -108,55 +112,69 @@ summary: deterministic API behavior verified
 next_gate: human-review
 ```
 
-4. Review the evidence the agent produced.
-
-Open:
+Review the evidence the agent produced:
 
 ```text
 qa-runs/qa-001/qa-report.md
 qa-runs/qa-001/evidence/responses.json
 ```
 
-Expected result:
+The report should list the endpoints exercised, the behavioral checks
+performed, the evidence file, residual risk, and a human-review recommendation.
 
-```text
-The report lists the endpoints exercised, the behavioral checks performed, the
-evidence file, residual risk, and a human-review recommendation.
-```
+## Let The QA Skill Guide Open-Ended Testing
 
-5. Now show the skill-based approach.
-
-The deterministic script proves the agent can run a known workflow. The skill
-shows how a repository can teach the agent what QA means without hard-coding
-every instruction into the chat.
+Use this second to show the scalable pattern. The deterministic script is one
+available QA path, but the more important idea is that the repo can teach the
+agent how to choose a test approach.
 
 Ask Agent Canvas:
 
 ```text
-Read .agents/skills/qa-guide.md and use it as your QA guide for this repository.
-Then read agent-canvas/examples.md and explain how you would adapt this pattern
-for a different API, CLI, or UI project.
+Read .agents/skills/qa-guide.md and use it as your QA playbook for this
+repository. Decide how you would test a change in this repo. Explain whether
+you would use API requests, CLI commands, UI checks, bug reproduction, a focused
+script, or some combination of those. Do not run commands yet.
 ```
 
 Expected result:
 
 ```text
-The agent summarizes the repo-specific QA rules, the expected evidence contract,
-the stop conditions, and which parts a team would replace in another repo.
+The agent explains that this repo is best validated with API-level behavioral
+checks, uses scripts/qa_deterministic.py as the baseline example, and describes
+how it would choose other QA approaches for different kinds of changes.
 ```
 
-6. Walk through the examples:
+Then ask Agent Canvas to apply the playbook:
+
+```text
+Use the QA playbook to run the smallest useful QA workflow for the current
+repository state. Produce evidence and a pass/fail/partial recommendation.
+```
+
+For this repo, the agent will usually choose the deterministic API script
+because it is the fastest reliable way to start the service, call the endpoints,
+and write evidence. In another repo, the same playbook could lead it to a CLI
+command, browser workflow, reproduction script, or SDK import check.
+
+## Walk Through More Examples
 
 ```text
 agent-canvas/examples.md
 ```
 
-Expected result:
+The examples show a baseline pass, an open-ended API QA choice, an intentional
+failure case, and how to adapt the QA playbook for another repository.
+
+## Optional Scripted Prompt
 
 ```text
-The same repo can show a baseline pass, a safe branch change, an intentional
-failure case, and how to adapt the QA skill for another repository.
+agent-canvas/qa-prompt.md
 ```
+
+Use this only when you want to launch the same run through an API or scripted
+Agent Canvas setup. The recommended learning path is the conversational
+walkthrough above.
 
 ## Suggested PR Exercise
 
