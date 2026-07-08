@@ -1,0 +1,7 @@
+[project]
+name = "agent-canvas-qa-hello-world"
+version = "0.1.0"
+description = "Tiny deterministic repo for proving Agent Canvas behavioral QA"
+requires-python = ">=3.11"
+dependencies = []
+
